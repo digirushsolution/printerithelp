@@ -46,7 +46,7 @@
                             </div><br>
                             <div class="form-group row">
                                 <label class="col-md-3 col-form-label">Slug
-                                <small>(https://digirushsolutions.com/blogs)</small></label>
+                                <small>(https://printerithelp.com/blogs)</small></label>
                                 <div class="col-md-9">
                                     <input type="text" placeholder="Slug" name="slug" id="slug" class="form-control" value="{{$blog->slug}}" required>
                                     @error('slug')
@@ -98,7 +98,6 @@
                                     </div>
                                     <div class="file-preview box sm">
                                             <img src="{{ asset('public/' . $blog->banner) }}" alt="bruce" class="w-100 border-radius-lg shadow-sm">
-
                                     </div>
                                 </div>
                             </div><br>
@@ -109,7 +108,7 @@
                                     <span class="text-danger">*</span>
                                 </label>
                                 <div class="col-md-9">
-                                    <textarea name="short_description" rows="5" class="form-control" required="">{{$blog->short_description}}</textarea>
+                                    <textarea name="short_description" rows="5" class="form-control">{{$blog->short_description}}</textarea>
                                 </div>
                             </div><br>
 
@@ -119,7 +118,6 @@
                                 </label>
                                 <div class="col-md-9">
                                    <textarea class="form-control" id="editor" rows="3" name="description">{{$blog->description}}</textarea> 
-                                    {{-- <textarea class="form-control" name="description"></textarea> --}}
                                 </div>
                             </div><br>
 

@@ -1,10 +1,16 @@
 @extends('layouts.adminapp')
+
+@section('stylesheets')
 <style>
 	   .ck.ck-content.ck-editor__editable.ck-rounded-corners.ck-editor__editable_inline.ck-blurred {
             height: 150px;
         }
 </style>
+@endsection
+
 @section('content')
+
+
 
 		<div class="page-wrapper">
 			<div class="page-content">
@@ -58,7 +64,7 @@
 
 
                        <div class="form-group row">
-                                <label class="col-md-3 col-form-label">Slug<small>(https://digirushsolutions.com/blogs)</small>
+                                <label class="col-md-3 col-form-label">Slug<small>(https://printerithelp.com/blogs)</small>
                                    </label>
                                 <div class="col-md-9">
                                     <input type="text" placeholder="Slug" name="slug" id="slug" class="form-control"  value="{{ old('slug') }}"  required>
@@ -100,7 +106,7 @@
                                     <span class="text-danger">*</span>
                                 </label>
                                 <div class="col-md-9">
-                                    <textarea name="short_description" rows="3" class="form-control" required>{{ old('short_description') }}</textarea>
+                                    <textarea name="short_description" rows="3" class="form-control">{{ old('short_description') }}</textarea>
                                 </div>
                             </div><br>
 
@@ -109,8 +115,7 @@
                                     Description
                                 </label>
                                 <div class="col-md-9">
-                                   <textarea class="form-control" id="editor" rows="3" name="description" required></textarea> 
-                                    {{-- <textarea class="form-control" name="description"></textarea> --}}
+                                   <textarea class="form-control" id="editor" rows="3" name="description"></textarea> 
                                 </div>
                             </div><br>
 
@@ -166,8 +171,10 @@
                 </div>
             </div>
         </div>
-        @section('scripts')
-            <script src="https://cdn.ckeditor.com/4.16.2/standard/ckeditor.js"></script>
-        @endsection
+        
 
 @endsection
+
+{{-- @section('scripts')
+    <script src="https://cdn.ckeditor.com/4.16.2/standard/ckeditor.js"></script>
+@endsection --}}

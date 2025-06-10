@@ -15,7 +15,7 @@
         </div>
         <div class="ms-auto">
             <div class="btn-group">
-                <a href="{{ route('blog.create') }}"><button type="button" class="btn btn-primary">Create</button></a>
+                <a href="{{ route('blog.create') }}"><button type="button" class="btn btn-primary">Create blog</button></a>
             </div>
         </div>
     </div>

@@ -44,7 +44,7 @@
                 
                 <li><hr class="dropdown-divider"></li>
                 <li>
-                  <a class="dropdown-item" href="">
+                  <a class="dropdown-item" href="javascript:void(0)">
                      <div class="d-flex align-items-center">
                        <div class="setting-icon"><i class="bi bi-lock-fill"></i></div>
                        <div class="setting-text ms-3">

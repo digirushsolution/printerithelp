@@ -1,7 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
 
 * {
-    list-style-type: none !important;
     text-decoration: none !important;
     font-family: "Roboto", sans-serif;
 }
@@ -15,16 +14,265 @@ p{
 }
 img{
     width: 100%;
+
 }
+
+
+/*--------------------------------------------------------------------blog-left-popup-----------------------------------------------------------------*/
+.button_fixed {
+    position: fixed;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    z-index: 9999;
+  }
+  
+  section.button_fixed .btn_main_contact_us {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  section.button_fixed .team-btn {
+    background: #43c3ea;
+    color: #fff;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 0;
+    transform: rotate(-90deg);
+    transform-origin: left top;
+    white-space: nowrap;
+    position: relative;
+    left: 0px;
+    transition: all 0.3s ease;
+  }
+  section.button_fixed a.team-btn:hover {
+    color: #fff;
+    text-decoration: none;
+  }
+
+  section.button_fixed .contact-form {
+    position: absolute;
+    left: 60px;
+    background: #fff;
+    padding: 20px;
+    width: 400px;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-20px);
+    transition: all 0.4s ease;
+    z-index: 999;
+    border-radius: 10px;
+  }
+  .flex_detail_blog_btn {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+  }
+  section.button_fixed .contact-form .title h2 {
+    color: #43c3ea;
+    font-weight: 700;
+  }
+
+  section.button_fixed .btn_main_contact_us:hover .contact-form,
+  .btn_main_contact_us:focus-within .contact-form {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+  }
+  
+  .form_popup_class input {
+    border: 1px solid #ececec;
+    color: #999999;
+    display: block;
+    font-size: 14px;
+    width: 100%;
+    transition: all 500ms ease;
+  }
+  .form_popup_class textarea{
+    border: 1px solid #ececec;
+    color: #999999;
+    display: block;
+    padding: 0 20px;
+    width: 100%;
+    transition: all 500ms ease;
+  }
+  
+  .form_popup_class button.thm-btn.bg-1 {
+    padding: 17px 15px 16px;
+  }
+  
+  .form_popup_class button.thm-btn.bg-1:hover{
+  color: #000;
+  }
+  
+  section.button_fixed .contact-form .title h2 {
+    text-align: center !important;
+    font-size: 22px !important;
+    margin-bottom: 25px !important;
+  }
+  
+  
+  /*-------------------------------------------------------------------popup-left------------------------------*/
+
+
+/*--------recent blogs------*/
+input.form-control.search-input {
+    border-color: #3c90b4;
+}
+.under_single_blog {
+    border: 1px solid #f5f5f5;
+    padding: 20px;
+    border-radius: 7px;
+    box-shadow: 0 0 2px #0000003b;
+    overflow: hidden;
+    overflow-y: scroll;
+    height: 1458px;
+}
+.flex_botton_inline {
+    display: flex;
+    justify-content: space-evenly;
+    margin-top: 27px;
+}
+.flex_firstly {
+    display: flex;
+    justify-content: space-evenly;
+}
+.button_all {
+    margin-top: 36px;
+    border-radius: 11px;
+    padding: 25px 21px;
+}
+.recent_blogs .blog-container {
+    border: 1px solid #ccc;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.2);
+  }
+  
+  .recent_blogs .blog-header {
+    background-color: #0D47A1;
+    color: white;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .recent_blogs .menu-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    margin-right: 10px;
+    cursor: pointer;
+  }
+  
+  .recent_blogs .blog-list {
+    background-color: white;
+    padding: 10px;
+  }
+  
+  .recent_blogs .blog-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+  
+  .recent_blogs .blog-item img {
+    width: 105px;
+    height: 59px;
+    border-radius: 10px;
+    margin-right: 10px;
+    object-fit: cover;
+  }
+  
+  .recent_blogs .blog-item p {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+  }
+
+  .img_recently img {
+    width: 100%;
+    border-radius: 15px;
+    margin-top: 34px;
+}
+
+.form_recent_form {
+    margin-top: 31px;
+    border: 1px solid #00000047;
+    border-radius: 12px;
+    box-shadow: 0 0 0px #000;
+}
+.form_recent_form  h2 {
+    color: #000000 !important;
+}
+
 /*----- header ----- */
+
+.header_logo img {
+    height: 50px;
+  }
+  
+  .navbar-nav {
+    text-align: center;
+  }
+  
+  .navbar-right {
+    margin-left: auto;
+  }
+  
+  .search-input {
+    width: 200px;
+    border-radius: 20px;
+    padding-left: 15px;
+  }
+  
+  .call-now-btn {
+    border-radius: 20px;
+    padding: 8px 20px;
+    font-weight: 600;
+  }
+  a.btn.btn-primary.call-now-btn {
+    background: #3c90b4;
+    border: none;
+}
+  @media (max-width: 991px) {
+    .navbar-right {
+      flex-direction: column;
+      align-items: flex-start;
+      margin-top: 10px;
+    }
+    .search-input {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+    .call-now-btn {
+      width: 100%;
+    }
+  }
+  
+
+
  /* Menu styling */
+ .single_content ul {
+    padding-left: 14px;
+}
  header .menu {
     display: flex;
     gap: 30px;
     list-style: none;
     margin-bottom: 0;
   }
-
+  footer ul {
+    list-style: none;
+}
+.under_banner_content a.book_btn.common_btn {
+    margin-top: 30px;
+}
+.services_foot {
+    margin-left: 30px !important;
+}
   header .menu a {
     color: white;
     text-decoration: none;
@@ -37,7 +285,16 @@ img{
     color: #c0a98c; /* Coffee-themed hover color */
   }
 
-
+  .dropdown-item:focus, .dropdown-item:hover {
+    color: #3c90b4  !important;
+    background-color: #fff !important;
+}
+.social_icons_print a {
+    color: #3c90b4 !important;
+    background: #fff !important;
+    padding: 4px 10px;
+    border-radius: 26px;
+}
   /* Responsive menu toggle */
   header .menu-toggle {
     display: none;
@@ -124,7 +381,7 @@ section.latest_blog_sec {
     width: 100%;
     object-fit: cover;
     border-radius: 7px;
-    margin-top: 100px;
+    margin-top: 40px;
 }
   .pic-container img {
     max-width: 200px;
@@ -144,15 +401,65 @@ section.latest_blog_sec {
     flex-basis: 20%;
     flex-shrink: 0;
   }
-  
   #marquee img {
     object-fit: cover;
     width: 100%;
     height: 100%;
-    max-height: 64px;
+    max-height: 70px;
     object-fit: scale-down;
     padding: 10px;
+}
+
+/* new slider with printer icons */
+#marquees {
+    overflow: hidden;
+    position: relative;
+    background: #fff;
+    padding: 20px 0;
   }
+  
+  .pic-containers {
+    display: flex;
+    gap: 140px;
+    animation: slide-left 10s linear infinite;
+  }
+  
+  #marquees:hover .pic-containers {
+    animation-play-state: paused;
+  }
+  
+  .pic img {
+    height: 111px;
+    width: 115px;
+    transition: transform 0.3s;
+  }
+  
+  @keyframes slide-left {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
+/* ///// */
+
+.heading_why_choose {
+    max-width: 790px;
+    margin: auto;
+}
+.services_main {
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+}
+.services_main p {
+    text-align: center;
+}
+.heading_why_choose p {
+    text-align: center;
+}
   section.marque__bg_color {
     background: #f5f3ef;
 }
@@ -164,10 +471,16 @@ section.latest_blog_sec {
 		transform: translateX( -100% );
 	}
 }
-.common_btn a {
-    color: #fff;
+a.common_btn {
+    color: #fff !important;
 }
 .common_btn:hover a {
+    color: #3c90b4 !important;
+}
+button.common_btn{
+    color: #fff !important; 
+}
+button.common_btn :hover{
     color: #3c90b4 !important;
 }
 /*-------- herobanner -----*/
@@ -201,20 +514,21 @@ section.latest_blog_sec {
     text-align: center;
     padding: 20px;
 }
+
 .element.element-1 {
     position: relative;
-    background-image: url(http://localhost/printer_it_help/public/assets/images/about_bannner.png);
+    background-image: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 23%)), url(/public/assets/images/about_bannner.png);
     background-repeat: no-repeat;
     background-size: cover;
-    padding: 110px 0 120px;
-
+    padding: 90px 0 90px;
 }
-.element.element-2 {
-    background-image: url(http://localhost/printer_it_help/public/assets/images/about.avif);
+
+   .element.element-2 {
+    background-image: linear-gradient(rgb(0 0 0 / 42%), rgb(0 0 0 / 47%)), url(/public/assets/images/about.avif);
     background-repeat: no-repeat;
     background-size: cover;
-    padding: 110px 0 120px;
-   }
+    padding: 90px 0 90px;
+}
    .under_banner_content {
     color: #fff;
     max-width: 630px;
@@ -244,15 +558,25 @@ section.printer_help_itbannner .slick-track {
 .white_card:hover {
     transform: translateY(-7px);
 }
-
-.common_btn {
+button.common_btn{
+    background-color: #3c90b4;
+    border: 1px solid #3c90b4;
+    border-radius: 6px;
+    transition: all 300ms linear; 
+    padding: 10px;
+}
+button.common_btn :hover{
+    color: #3c90b4 !important;
+    background-color: white;
+}
+a.common_btn {
     background-color: #3c90b4;
     border: 1px solid #3c90b4;
     border-radius: 6px;
     transition: all 300ms linear;
 }
 
-.common_btn:hover {
+a.common_btn:hover {
     color: #3c90b4 !important;
     background-color: white;
 }
@@ -305,6 +629,12 @@ section.printer_help_itbannner button.book_btn {
     background: transparent;
     border: 1px solid #fff;
     border-radius: 6px;
+    transition: all 300ms linear;
+}
+.get_in_home {
+    background-color: #ffffff61;
+    padding: 12px;
+    border-radius: 10px;
 }
 /*------about----*/
 /* .about_img {
@@ -363,10 +693,16 @@ section.printer_help_itbannner button.book_btn {
     color: white !important;
     border: 1px solid #3c90b4;
     transition: all 300ms linear;
+    height: 100%;
 }
 .heading_our_services {
     max-width: 600px;
     margin: auto;
+}
+.services_img img {
+    width: 100%;
+    height: 100%;
+    min-height: 210px;
 }
 .service_clr_card2 {
     border-radius: 6px;
@@ -375,8 +711,12 @@ section.printer_help_itbannner button.book_btn {
     color: white !important;
     border: 1px solid #3c90b4;
     transition: all 300ms linear;
+    height: 100%;
 }
-
+button.book_btn:hover {
+    background-color: #3c90b4 !important;
+    color: #fff !important;
+}
 .service_clr_card:hover {
     transform: translateY(-7px);
     background-color: #3c90b41e;
@@ -478,7 +818,7 @@ section.why_choose_us .choose_cards_box .choose_card:hover img {
 }
 section.why_choose_us .img_why_choose img {
     width: 100%;
-    max-width: 20px;
+    max-width: 50px;
     margin-bottom: 20px;
 }
 .heading_why_choose {
@@ -488,7 +828,8 @@ section.why_choose_us .img_why_choose img {
 /*--------- form enquiry ----- */
 
 section.contact_bg_img {
-    background-image: url(http://localhost/printer_it_help/public/assets/images/about_bannner.png);
+    /* background-image: url(/public/assets/images/about_bannner.png); */
+    background-image: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 23%)), url(/public/assets/images/about_bannner.png);
     background-repeat: no-repeat;
     background-size: cover;
  }
@@ -537,15 +878,46 @@ form#contactForm input {
     border-radius: 6px;
     padding: 8px 12px 8px 12px;
     color: #3c90b4 !important;
+    width: 100%;
+}
+form .form-control:focus {
+    box-shadow: unset !important;
+}
+form select#serviceSelect{
+    border: 1px solid #3c90b4 !important; 
+}
+form select#subServiceSelect{
+    border: 1px solid #3c90b4 !important;     
+}
+.modal_form {
+    background: #fff;
+}
+.modal_form h2 {
+color: #000 !important;
 }
 
+input.search-input {
+    width: 300px !important;
+}
+
+form select{
+    outline: none;
+    border: 1px solid #3c90b4;
+    background-color: white;
+    border-radius: 6px;
+    padding: 8px 12px 8px 12px;
+    color: #3c90b4 !important;
+    border: 1px solid #3c90b4;
+    width: 100%;
+}
 form#contactForm textarea {
     outline: none;
     border: 1px solid #3c90b4;
     border-radius: 6px;
-    padding: 8px 12px 8px 12px;
+    padding: 8px 12px 40px 12px;
     color: #3c90b4 !important;
     resize: none;
+    width: 100%;
 }
 
 form#contactForm textarea::placeholder {
@@ -633,10 +1005,16 @@ section.latest_blog_sec .slick-dots li button:before {
     max-width: 25px;
     margin-bottom: 13px;
 }
+.services_foot {
+    margin-left: 30px !important;
+}
 /*----about_page_staterd---------*/
-section.about_banner{
-position: relative;
-z-index: 1;
+section.about_banner {
+    position: relative;
+    z-index: 1;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
 }
 .banner_heading h1 {
     color: #fff;
@@ -649,7 +1027,7 @@ section.about_banner:before {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgb(0 0 0 / 38%);
+    background-color: rgb(0 0 0 / 71%);
     z-index: -1;
 }
 .img-vision img {
@@ -662,6 +1040,7 @@ section.about_banner:before {
     max-width: 700px;
     margin: auto;
     color: #fff;
+    margin-bottom: 40px;
 }
 .heading_our_vision p {
     text-align: center;
@@ -674,6 +1053,7 @@ section.about_banner:before {
     border: 1px solid #ffffff21;
     padding: 13px;
     border-radius: 10px;
+    height: 100%;
 }
 .under_our_mission:hover {
     background: #3c90b4;
@@ -716,12 +1096,15 @@ section.main_section:before {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgb(0 0 0 / 62%);
+    background-color: rgb(0 0 0 / 69%);
     z-index: -1;
 }
 section.main_section {
     position: relative;
     z-index: 1;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
 }
 /* how-it-works  */
 .workprinter_img {
@@ -751,6 +1134,23 @@ section.main_section {
     padding: 10px;
     border-radius: 10px;
     box-shadow: 0 0 7px #000000d6;
+    height: 100%;
+}
+.how_heading_work h2 {
+    text-align: center;
+}
+
+footer a {
+    color: #fff !important;
+}
+footer ul li {
+    margin-bottom: 7px; 
+}
+.main_under_cntnt_privacy  ul li {
+    list-style: disc !important;
+}
+footer p {
+    color: #fff;
 }
 .email_circle {
     width: 40px;
@@ -784,6 +1184,10 @@ section.our_services_main img {
 .under_blog_one {
     border: 1px solid #00000052;
     border-radius: 10px;
+    height: 100%;
+}
+.under_blog_txt h2 a {
+    color: #000;
 }
 .img_blog_one img {
     border-top-left-radius: 10px;
@@ -799,9 +1203,21 @@ button.common_btn a {
     padding: 0px 0px !important;
     display: block;
 }
-button.common_btn {
-    margin: 10px;
+a.common_btn {
+    margin: 7px  0px;
     padding: 12px 24px;
+    display: inline-block;
+}
+select.form-control {
+    outline: none;
+    border: 1px solid #3c90b4;
+    background-color: white;
+    border-radius: 6px;
+    padding: 8px 12px 8px 12px;
+    color: #3c90b4 !important;
+}
+.blog_btn a.common_btn {
+    margin: 10px;
 }
 button.book_btn {
     padding: 8px 10px;
@@ -898,9 +1314,11 @@ section.accordian_services #faqAccordion .accordion-button {
 .img_accodian img {
     border-radius: 11px;
 }
+
+
 /*---- footer -----*/
 .footer_bg_img {
-    background-image: url(http://localhost/printer_it_help/public/assets/images/about_bannner.png);
+    background-image: url(/public/assets/images/about_bannner.png);
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
@@ -1018,3 +1436,332 @@ section.about_section span {
         transform: translateX(-100%);
     }
 }
+
+@media (max-width:991px) {
+    header ul.navbar-nav {
+        display: flex;
+        gap: 0px;
+    }
+    .flex_banner_images img {
+        max-width: 77px;
+        min-height: 68px;
+    }
+}
+@media (max-width:767px) {
+    .banner_heading p {
+        text-align: center;
+    }
+    .under_banner_content h2 {
+        margin-bottom: 12px;
+        font-size: 25px;
+    }
+    h2{
+        font-size: 22px;
+    }
+    .py_8 {
+        padding: 20px 0;
+    }
+    a.common_btn{
+        margin: 0;
+    }
+    .footer_bg_img .footer_line {
+        margin-top: 15px !important;
+    }
+    .banner_heading h1 {
+        font-size: 30px;
+        text-align: center;
+        margin-bottom: 18px;
+    }
+    section.about_section h2 {
+        font-size: 20px;
+        /* margin-top: 12px; */
+        margin-top: 20px;
+        margin-bottom: 10px;
+    }
+    .element.element-1 {
+        padding: 65px 0 65px;
+    }
+    .element.element-2 {
+        padding: 65px 0 65px;
+    }
+    .services_foot {
+        margin-left: 0 !important;
+        padding-left: 0;
+    }
+    section.about_section span {
+        margin-top: 13px !important;
+        display: inline-block;
+    }
+    section.printer_help_itbannner button.book_btn {
+        margin-bottom: 20px;
+    }
+    
+section.latest_blog_sec .slick-dots {
+    bottom: -33px !important;
+}
+}
+@media (max-width:480px) {
+.flex_banner_images img {
+    max-width: 68px;
+    min-height: 61px;
+}
+
+
+.header_logo img {
+    width: 100%;
+    max-width: 151px;  
+}
+
+
+}
+
+/*----------new css-------------------------*/
+.brand-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 0px 15px;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgb(0 0 0 / 58%);
+}
+.brand-card img {
+    max-height: 100px;
+    object-fit: contain;
+}
+.printer_brands_heaidng {
+    text-align: center;
+}
+.printer_brands_heaidng p {
+    text-align: center;
+    margin-bottom: 45px;
+}
+.video-container video {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+/*------------------------------------------------*/
+   section.select_issue_brands .grid {
+      display: grid;
+      gap: 20px;
+      padding: 30px;
+      justify-content: center;
+    }
+
+    section.select_issue_brands .issues, .brands {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    section.select_issue_brands .card {
+      background: white;
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-align: center;
+    }
+
+    section.select_issue_brands .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    section.select_issue_brands .section {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease;
+      max-height: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    section.select_issue_brands .section.active {
+      opacity: 1;
+      transform: translateY(0);
+      max-height: 5000px;
+      pointer-events: auto;
+    }
+
+section.select_issue_brands img {
+    max-width: 60px;
+    margin: auto;
+    object-fit: cover;
+}
+    section.select_issue_brands .back-btn {
+      margin: 20px;
+      display: inline-block;
+      padding: 10px 20px;
+      background: #0077b6;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+.flx_brands {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+section.select_issue_brands h2 {
+    text-align: center;
+}
+
+/*-----------------------------------------*/
+ .banner {
+      background-color: #0b4c87;
+      color: white;
+      padding: 40px 20px;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%, 0 20px);
+    }
+    .logo-img {
+      height: 60px;
+    }
+    .learn-more-btn {
+      background-color: #e63946;
+      border: none;
+      padding: 10px 20px;
+      color: white;
+      font-weight: 500;
+      border-radius: 5px;
+    }
+    .learn-more-btn:hover {
+      background-color: #d62839;
+    }
+    .logo_botton img {
+    width: 100%;
+    max-width: 230px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 11px;
+}
+
+/*---------------------hp printer-----------------------------------*/
+.main-box {
+      max-width: 1200px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+    .heading-box {
+      background: #e4e4e4;
+      border-radius: 10px;
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 24px;
+      font-weight: bold;
+      box-shadow: 0 5px 0 #a49d94;
+      margin-bottom: 30px;
+    }
+    .step-number {
+      width: 35px;
+      height: 35px;
+      background-color: #0d6efd;
+      color: white;
+      font-weight: bold;
+      border-radius: 50%;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .step-line {
+      display: inline-block;
+      width: 40px;
+      height: 3px;
+      background: #ccc;
+      margin: 0 10px;
+      vertical-align: middle;
+    }
+    .question-box {
+      background: #f7f7f7;
+      border-radius: 15px;
+      padding: 25px;
+    }
+    .radio-box {
+      border: 1px solid #ddd;
+      padding: 10px 20px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      background: white;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      width: 100%;
+    }
+    .radio-box:hover {
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .assist-box {
+      border: 5px solid #3c90b4;
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+    }
+    .assist-box h5 {
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .assist-box h4 {
+      color: #007bba;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+    .assist-box img {
+      width: 80px;
+      margin: 15px 0;
+    }
+
+    .step-indicator {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .step-indicator .step {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: #dee2e6;
+      color: #000;
+      font-weight: bold;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    .step-indicator .step.active {
+      background: #0d6efd;
+      color: #fff;
+    }
+    .step-indicator .step.completed::before {
+      content: "✓";
+    }
+    .step-indicator .line {
+      width: 40px;
+      height: 3px;
+      background: #ccc;
+      margin: 0 10px;
+    }
+    .question-box, .form-box {
+      background: #f7f7f7;
+      border-radius: 15px;
+      padding: 25px;
+    }
+    .radio-box {
+      border: 1px solid #ddd;
+      padding: 10px 20px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      background: white;
+      cursor: pointer;
+    }
+    .radio-box:hover {
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+   

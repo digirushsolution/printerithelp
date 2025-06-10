@@ -6,6 +6,7 @@ use App\Models\Blog;
 use App\Models\Upload;
 use App\Models\BlogCategory;
 use App\Models\Setting;
+use App\Models\Code;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -18,7 +19,7 @@ class BlogController extends Controller
 
         $sort_search = null;
         $blogs = Blog::orderBy('created_at', 'desc');
-
+        $codes = Code::orderByRaw("CASE WHEN country = 'USA' THEN 0 ELSE 1 END")->orderBy('country')->get();
         if ($request->search != null){
             $blogs = $blogs->where('title', 'like', '%'.$request->search.'%');
             $sort_search = $request->search;
@@ -26,11 +27,12 @@ class BlogController extends Controller
 
         $blogs = $blogs->get();
 
-        return view('admin.blog.list', compact('blogs','sort_search'));
+        return view('admin.blog.list', compact('blogs','sort_search','codes'));
     }
 
-    public function create(){
-
+    public function create()
+    {
+       
         $blog_categories = BlogCategory::all();
         return view('admin.blog.create', compact('blog_categories'));
     }
@@ -87,6 +89,32 @@ class BlogController extends Controller
         $blog_categories = BlogCategory::all();
 
         return view('admin.blog.edit',  compact('blog','blog_categories'));
+    }
+
+    public function blog_list()
+    {
+        $codes = Code::orderByRaw("CASE WHEN country = 'USA' THEN 0 ELSE 1 END")->orderBy('country')->get();
+        $blogs = Blog::orderBy('id', 'desc')->get();
+        $blog_categories = BlogCategory::all();
+        return view('frontend.blog', compact('blogs','blog_categories','codes'));
+    }
+
+    public function blog_details($slug)
+    {
+        $blogs = Blog::orderBy('id', 'desc')->take(6)->get();
+        $codes = Code::orderByRaw("CASE WHEN country = 'USA' THEN 0 ELSE 1 END")->orderBy('country')->get();
+        $blog = Blog::where('slug', $slug)->first();
+        $metatitle  = $blog->meta_title ?? null;
+        $metaDescription =  $blog->meta_description ?? null;
+        $blog->meta_description ?? null;
+
+        $allblogs = Blog::orderBy('id', 'desc')->take(7)->get();
+        $metaKeywords = $blog->meta_keywords ?? 'default,keywords,for,this,page';
+        $base_url = config('app.url');
+        $ogImage = !empty($blog->meta_img) ? $base_url . '/public/' . $blog->meta_img:null;
+        $blog_categories = BlogCategory::all();        
+
+        return view("frontend.blog-details", compact('blog','blog_categories','metaKeywords','ogImage','allblogs','metatitle','metaDescription','codes','blogs'));
     }
 
 
@@ -183,36 +211,17 @@ class BlogController extends Controller
 
     public function show()
     {
+        $codes = Code::orderByRaw("CASE WHEN country = 'USA' THEN 0 ELSE 1 END")->orderBy('country')->get();
         $blogs = Blog::where('category_id', '!=', '34')->orderBy('id', 'desc')->get();
         $blog_categories = BlogCategory::all();
         $settings = setting::all()->keyBy('type');
         $metaDescription = $settings['description_blogs']->value ?? '';
         $metatitle = $settings['title_blogs']->value ?? '';
         $metaKey = $settings['keyword_blog']->value ?? '';
-        return view('frontend.blogs.index', compact('blogs','blog_categories','metaDescription', 'metatitle', 'metaKey'));
+        return view('frontend.blogs.index', compact('blogs','blog_categories','metaDescription', 'metatitle', 'metaKey','codes'));
     }
 
-    public function showallblogs()
-    {
-        $blogs = Blog::orderBy('id', 'desc')->get();
-        $blog_categories = BlogCategory::all();
-        return view('frontend.blogs.index', compact('blogs','blog_categories'));
-    }
-
-    public function blog_details($slug)
-    {
-        $blog = Blog::where('slug', $slug)->first();
-        $metatitle  = $blog->meta_title;
-        $metaDescription =  $blog->meta_description;
-        $blog->meta_description;
-        $allblogs = Blog::orderBy('id', 'desc')->take(7)->get();
-        $metaKeywords = $blog->meta_keywords ?? 'default,keywords,for,this,page';
-        $base_url = config('app.url');
-        $ogImage = !empty($blog->meta_img) ? $base_url . '/public/' . $blog->meta_img:null;
-        $blog_categories = BlogCategory::all();        
-
-        return view("frontend.blogs.details", compact('blog','blog_categories','metaKeywords','ogImage','allblogs','metatitle','metaDescription'));
-    }
+    
 
     public function uploadimage(Request $request){
             if($request->hasFile('upload')){

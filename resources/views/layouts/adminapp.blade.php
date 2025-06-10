@@ -8,12 +8,12 @@
   <link href="{{ asset('public/new-admin/assets/plugins/simplebar/css/simplebar.css')}}" rel="stylesheet" />
   <link href="{{ asset('public/new-admin/assets/plugins/perfect-scrollbar/css/perfect-scrollbar.css')}}" rel="stylesheet" />
   <link href="{{ asset('public/new-admin/assets/plugins/metismenu/css/metisMenu.min.css')}}" rel="stylesheet" />
-  <link href="{{ asset('public/new-admin/assets/plugins/datatable/css/dataTables.bootstrap5.min.css')}}" rel="stylesheet" />
   <link href="{{ asset('public/new-admin/assets/plugins/vectormap/jquery-jvectormap-2.0.2.css')}}" rel="stylesheet" />
   <link href="{{ asset('public/new-admin/assets/css/bootstrap.min.css')}}" rel="stylesheet" />
   <link href="{{ asset('public/new-admin/assets/css/bootstrap-extended.css')}}" rel="stylesheet" />
   <link href="{{ asset('public/new-admin/assets/css/style.css')}}" rel="stylesheet" />
   <link href="{{ asset('public/new-admin/assets/css/icons.css')}}" rel="stylesheet">
+  <link href="{{ asset('public/new-admin/assets/plugins/datatable/css/dataTables.bootstrap5.min.css')}}" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
   <link href="{{ asset('public/new-admin/assets/css/pace.min.css')}}" rel="stylesheet" />
@@ -22,12 +22,32 @@
   <link href="{{ asset('public/new-admin/assets/css/semi-dark.css')}}" rel="stylesheet" />
   <link href="{{ asset('public/new-admin/assets/css/header-colors.css')}}" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link rel="canonical" href="https://printerithelp.com/"> 
   <title>Allprinter Ithelp - Admin Template</title>
   @yield('heads')
+  @yield('stylesheets')
 </head>
 
 <body>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Printer IT Help",
+  "url": "https://printerithelp.com/",
+  "logo": "https://printerithelp.com/public/assets/images/png/page-logo.png",
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "telephone": "",
+      "contactType": "technical support",
+      "email": "contact@printerithelp.com",
+      "areaServed": "US",
+      "availableLanguage": "en"
+    }
+  ]
+}
+</script>
   <div class="wrapper">
     @include('includes.admin.header')
     <div class="container-fluid">
@@ -59,14 +79,64 @@
   <script src="{{asset('public/new-admin/assets/plugins/vectormap/jquery-jvectormap-2.0.2.min.js')}}"></script>
   <script src="{{asset('public/new-admin/assets/plugins/vectormap/jquery-jvectormap-world-mill-en.js')}}"></script>
   <script src="{{asset('public/new-admin/assets/js/app.js')}}"></script>
-  <script src="{{asset('public/new-admin/assets/js/index.js')}}"></script>
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  {{-- <script src="{{asset('public/new-admin/assets/js/index.js')}}"></script> --}}
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
   <script>
     new PerfectScrollbar(".best-product")
     new PerfectScrollbar(".top-sellers-list")
   </script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/", 
+  "@type": "BreadcrumbList", 
+  "itemListElement": [{
+    "@type": "ListItem", 
+    "position": 1, 
+    "name": "About Us",
+    "item": "https://printerithelp.com/about"  
+  },{
+    "@type": "ListItem", 
+    "position": 2, 
+    "name": "HP Printer",
+    "item": "https://printerithelp.com/hp_printer"  
+  },{
+    "@type": "ListItem", 
+    "position": 3, 
+    "name": "Epson Printer",
+    "item": "https://printerithelp.com/epson_printer"  
+  },{
+    "@type": "ListItem", 
+    "position": 4, 
+    "name": "Brother Printer",
+    "item": "https://printerithelp.com/brother_printer"  
+  },{
+    "@type": "ListItem", 
+    "position": 5, 
+    "name": "Canon Printer",
+    "item": "https://printerithelp.com/canon_printer"  
+  },{
+    "@type": "ListItem", 
+    "position": 6, 
+    "name": "Installation & Troubleshooting",
+    "item": "https://printerithelp.com/installation_printer"  
+  },{
+    "@type": "ListItem", 
+    "position": 7, 
+    "name": "Contact Us",
+    "item": "https://printerithelp.com/contact"  
+  },{
+    "@type": "ListItem", 
+    "position": 8, 
+    "name": "Blog",
+    "item": "https://printerithelp.com/blog"  
+  }]
+}
+</script>
+
+
+
    <script src="https://cdn.ckeditor.com/ckeditor5/41.3.1/classic/ckeditor.js"></script>
    <script>
    document.addEventListener('DOMContentLoaded', function() {
@@ -104,7 +174,7 @@
          const editableElement = editor.ui.view.editable.element;
  
          // Set fixed height
-         const fixedHeight = '150px';
+         const fixedHeight = 'auto';
  
          // Apply fixed height styles after editor is initialized
          editableElement.style.height = fixedHeight;
@@ -138,6 +208,7 @@
        });
    });
  </script>
+ 
 
   @yield('scripts')
 </body>

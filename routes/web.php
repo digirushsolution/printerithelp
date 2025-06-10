@@ -8,32 +8,56 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BlogCategoryController;
 use App\Http\Controllers\SettingController;
+use Illuminate\Support\Facades\Artisan;
 
-
-Route::get('/contact', function () {
-    return view('welcome');
+Route::get('/clear-routes', function() {
+    Artisan::call('route:clear');
+    return "Route cache cleared!";
 });
+// Route::get('/contact', function () {
+//     return view('welcome');
+// });
 
-Route::get('/blog', function () {
-    return view('frontend/blog');
-});
+// Route::get('/blog', function () {
+//     return view('frontend/blog');
+// });
 
-Route::get('/blog-details', function () {
-    return view('frontend/blog-details');
-});
+// Route::get('/blog-details', function () {
+//     return view('frontend/blog-details');
+// });
+//error page route
+Route::get('/error', [HomeController::class, 'error_page'])->name('error_page');
+Route::get('/header', [HomeController::class, 'header'])->name('header');
+Route::get('/search-blogs', [HomeController::class, 'search']);
+
 
 Route::get('/contact', [ContactController::class, 'contactpage'])->name('contact');
 Route::post('/submit-contact-form', [ContactController::class, 'submitContactForm'])->name('contact.submit');
+Route::post('/submit-all-contacts', [ContactController::class, 'submitAllContacts'])->name('submit.all_contact');
+Route::post('/submit-all-services', [ContactController::class, 'submitAllServices'])->name('submit.all_services');
 Route::get('/', [HomeController::class, 'homepage'])->name('home');
 Route::get('/about', [HomeController::class, 'aboutpage'])->name('about.show');
-Route::get('/hp_printer', [HomeController::class, 'hpprinterpage'])->name('hp_printer');
-Route::get('/epson_printer', [HomeController::class, 'epsonprinterpage'])->name('epson_printer');
-Route::get('/brother_printer', [HomeController::class, 'brotherprinterpage'])->name('brother_printer');
-Route::get('/canon_printer', [HomeController::class, 'canonprinterpage'])->name('canon_printer');
-Route::get('/installation_printer', [HomeController::class, 'installationprinterpage'])->name('installation_printer');
-Route::get('/privacy_policy', [HomeController::class, 'privacypolicypage'])->name('privacy_policy');
-Route::get('/refund_policy', [HomeController::class, 'refundpolicypage'])->name('refund_policy');
-Route::get('/terms_policy', [HomeController::class, 'termspolicypage'])->name('terms_policy');
+Route::get('/hp-printer-support', [HomeController::class, 'hpprinterpage'])->name('hp-printer');
+Route::get('/epson-printer', [HomeController::class, 'epsonprinterpage'])->name('epson-printer');
+Route::get('/brother-printer-support', [HomeController::class, 'brotherprinterpage'])->name('brother-printer-support');
+Route::get('/expert-canon-printer-support-services', [HomeController::class, 'canonprinterpage'])->name('expert-canon-printer-support-services');
+Route::get('/printer-installation-troubleshooting-service', [HomeController::class, 'installationprinterpage'])->name('printer-installation-troubleshooting-service');
+Route::get('/privacy-policy', [HomeController::class, 'privacypolicypage'])->name('privacy-policy');
+Route::get('/refund-policy', [HomeController::class, 'refundpolicypage'])->name('refund-policy');
+Route::get('/hp-printerservice', [HomeController::class, 'hpprinterservice'])->name('hp-printerservice');
+
+Route::get('/terms-policy', [HomeController::class, 'termspolicypage'])->name('terms-policy');
+
+Route::post('/get-solution', [HomeController::class, 'getsolution'])->name('get_solution');
+Route::get('/virtual-chat', [HomeController::class, 'virtual_chat'])->name('virtual_chat');
+Route::post('/save-feedback', [HomeController::class, 'save_feedback'])->name('save_feedback');
+
+Route::get('/iframe_index', [HomeController::class, 'iframeindex'])->name('iframe_index');
+Route::get('/iframe_select_wifi_usb', [HomeController::class, 'iframeselectwifiusb'])->name('iframe_select_wifi_usb');
+Route::get('/iframe_form', [HomeController::class, 'iframeform'])->name('iframe_form');
+
+Route::get('/blogs', [BlogController::class, 'blog_list'])->name('blog.list');
+Route::get('/blog/{slug}', [BlogController::class, 'blog_details'])->name('blog.details');
 
 
 
@@ -46,13 +70,15 @@ Route::post('login', [LoginController::class, 'login']);
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 Route::group(['middleware' => ['userAccess']], function () {
+
 Route::get('/dashboard', [HomeController::class, 'admindashboard'])->name('admindashboard');
 Route::get('/contactadmin', [HomeController::class, 'contactindex'])->name('contactadmin');
 Route::get('/homeadmin', [HomeController::class, 'homeindex'])->name('homeadmin');
+Route::get('/service-form-data', [HomeController::class, 'service_data'])->name('service.form');
 Route::get('/settings', [HomeController::class, 'settingpage'])->name('settings');
 
-Route::get('/blogs', [BlogController::class, 'index'])->name('admin.blog');
-Route::get('/blog/create', [BlogController::class, 'create'])->name('blog.create');
+Route::get('/admin-blogs', [BlogController::class, 'index'])->name('admin.blog');
+Route::get('create', [BlogController::class, 'create'])->name('blog.create');
 Route::post('/blog/store', [BlogController::class, 'store'])->name('blog.store');
 Route::get('/blog/edit/{id}', [BlogController::class,'edit'])->name('blog.edit');
 Route::post('/blog/update/{id}', [BlogController::class,'update'])->name('blog.update');
@@ -71,6 +97,16 @@ Route::delete('/blog-category/destroy/{id}', [BlogCategoryController::class,'des
 Route::post('/setting/update', [SettingController::class,'update'])->name('setting.update');
 Route::get('/metapage', [SettingController::class, 'metaPage'])->name('metaPage');
 Route::post('ckeditor/upload', [HomeController::class, 'file_upload'])->name('ckeditor.upload');
+
+
+// For clearing caches etc.
+// Route::get('/clear-cache', function() {
+//     Artisan::call('cache:clear');
+//     Artisan::call('config:clear');
+//     Artisan::call('route:clear');
+//     Artisan::call('view:clear');
+//     return "Caches cleared!";
+// });
 
 
 });
